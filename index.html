@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShopNow - Premium Products | Fast Delivery | Buy via WhatsApp</title>
+  <meta name="description" content="Discover 100+ premium products across 8 categories. Fast delivery across India. Order via WhatsApp instantly! Best prices guaranteed.">
+  <meta name="keywords" content="ecommerce, whatsapp shopping, clothing, electronics, shoes, watches, fashion, home essentials, buy online">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ShopNow - 100+ Products | WhatsApp Shopping" />
+  <meta property="og:description" content="Premium quality products at best prices. Fast delivery. Order via WhatsApp!" />
+  <meta property="og:url" content="https://yourwebsite.com" />
+  <meta property="og:image" content="https://yourwebsite.com/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ShopNow",
+    "url": "https://yourwebsite.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://yourwebsite.com/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <style>
+    :root{
+      --brand-1: #667eea;
+      --brand-2: #764ba2;
+      --accent: #25D366;
+      --bg: #f8f9fa;
+      --text: #333;
+      --muted: #6b7280;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --glass: rgba(255,255,255,0.6);
+      --max-width: 1200px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background: #fff;
+      -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 1rem;}
+
+    /* Header */
+    header{
+      position:sticky;
+      top:0;
+      z-index:60;
+      background:linear-gradient(135deg,var(--brand-1),var(--brand-2));
+      color:white;
+      box-shadow: 0 6px 18px rgba(8,8,20,0.08);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;padding:0.8rem 0;
+      gap:1rem;
+    }
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.2rem}
+    .logo .emoji{font-size:1.4rem}
+    /* Desktop nav links */
+    .nav-links{
+      display:flex;gap:1.4rem;list-style:none;align-items:center;
+    }
+    .nav-links a{color:inherit;padding:0.45rem 0.6rem;border-radius:8px;transition:background .18s,opacity .18s}
+    .nav-links a:hover{background:rgba(255,255,255,0.08);opacity:0.95}
+    .cta-small{background:var(--accent);color:#fff;padding:.45rem .75rem;border-radius:999px;font-weight:600}
+
+    /* Hamburger (mobile) */
+    .hamburger{
+      display:none;
+      width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,0.06);
+      display:flex;align-items:center;justify-content:center;font-size:1.25rem;cursor:pointer;
+    }
+
+    /* Right slide nav (mobile) */
+    .mobile-drawer{
+      position:fixed;top:0;right:-100%;height:100vh;width:320px;max-width:85vw;
+      background:linear-gradient(180deg,rgba(255,255,255,0.96),#fff);
+      box-shadow:-18px 0 40px rgba(0,0,0,0.12);
+      transition:right .32s cubic-bezier(.2,.9,.2,1);
+      z-index:80;padding:1.25rem;
+      display:flex;flex-direction:column;gap:1rem;
+    }
+    .mobile-drawer.open{right:0}
+    .drawer-close{align-self:flex-end;font-size:1.25rem;cursor:pointer;padding:.25rem}
+    .drawer-links{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+    .drawer-links a{padding:.8rem;border-radius:8px;color:var(--brand-2);font-weight:600}
+    .drawer-cta{margin-top:auto}
+
+    /* Hero */
+    .hero{
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.25)),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f8f9fa" width="1200" height="600"/><text x="50%" y="50%" font-size="40" fill="%23667eea" text-anchor="middle" dy=".3em">Your Hero Banner</text></svg>');
+      background-size:cover;background-position:center;color:white;padding:6rem 0 4rem;text-align:center;
+    }
+    .hero .inner{max-width:980px;margin:0 auto;padding:0 1rem}
+    .hero h1{font-size:2.4rem;line-height:1.05;margin-bottom:.8rem}
+    .hero p{max-width:720px;margin:0 auto 1.25rem;color:rgba(255,255,255,0.95)}
+    .hero .cta-row{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+    .btn-primary{
+      background:var(--accent);color:#fff;padding:.75rem 1.1rem;border-radius:999px;font-weight:700;
+      display:inline-flex;align-items:center;gap:.6rem;box-shadow:0 8px 18px rgba(37,211,102,0.18)
+    }
+    .btn-outline{background:transparent;border:2px solid rgba(255,255,255,0.14);color:#fff;padding:.7rem 1rem;border-radius:999px}
+
+    /* Sections */
+    h2.section-title{font-size:1.6rem;text-align:center;margin:3rem 0;color:var(--text)}
+    section{padding:3.5rem 0}
+
+    /* Grid */
+    .grid{display:grid;gap:1.25rem}
+    .products-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    .card{
+      background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--card-shadow);
+      display:flex;flex-direction:column;transition:transform .2s, box-shadow .2s;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(12,12,40,0.08)}
+    .card .media{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:linear-gradient(45deg,#f0f2f5,#e6eef9);color:#cbd5e0}
+    .card .body{padding:1rem 1rem 1.2rem;display:flex;flex-direction:column;gap:.6rem}
+    .price{font-weight:800;color:var(--brand-1)}
+    .features{list-style:none;padding:0;margin:0;color:var(--muted);font-size:.95rem}
+    .features li{padding:.18rem 0}
+    .full-width-cta{margin-top:auto}
+
+    /* About & features */
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}
+    .feature-item{background:var(--bg);border-radius:10px;padding:1rem;text-align:center}
+
+    /* Contact */
+    .contact{background:var(--brand-2);color:white;padding:2.5rem 0;border-radius:10px}
+    .contact .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+
+    /* Floating whatsapp */
+    .whatsapp-btn{position:fixed;right:20px;bottom:24px;width:64px;height:64px;border-radius:999px;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(37,211,102,0.22);z-index:90}
+
+    /* Footer */
+    footer{background:#0f1724;color:#cbd5e0;padding:2rem 0;text-align:center}
+
+    /* small touches: animation & visibility */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Responsive adjustments */
+    @media (max-width: 900px){
+      .hero{padding:4.2rem 0 3rem}
+      .hero h1{font-size:2.1rem}
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .about-grid{grid-template-columns:1fr}
+      .about-grid .left{order:2}
+      .about-grid .right{order:1}
+    }
+    @media (max-width:600px){
+      .hero h1{font-size:1.6rem}
+      .hero p{font-size:.95rem}
+      .card .media{height:140px;font-size:2.2rem}
+      section{padding:2rem 0}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main navigation">
+      <div class="logo">
+        <span class="emoji">🛒</span>
+        <span>ShopNow</span>
+      </div>
+
+      <!-- Desktop nav -->
+      <ul class="nav-links" id="navLinksDesktop">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="cta-small" href="https://wa.me/919876543210?text=Hi%20ShopNow!%20I%20want%20to%20shop" target="_blank" rel="noopener">Order via WhatsApp</a></li>
+      </ul>
+
+      <!-- Mobile hamburger -->
+      <div class="hamburger" id="hamburger" aria-label="Open menu" role="button" tabindex="0">☰</div>
+    </div>
+  </header>
+
+  <!-- Mobile drawer (right-side) -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+    <nav class="drawer-nav" aria-label="Mobile menu">
+      <div style="font-weight:700;font-size:1.05rem;color:var(--brand-2);margin-bottom:.75rem">Menu</div>
+      <div class="drawer-links">
+        <a href="#home" class="drawer-link">Home</a>
+        <a href="#products" class="drawer-link">Products</a>
+        <a href="#categories" class="drawer-link">Categories</a>
+        <a href="#about" class="drawer-link">About</a>
+        <a href="#contact" class="drawer-link">Contact</a>
+      </div>
+
+      <div style="border-top:1px solid rgba(15,23,36,0.06);padding-top:1rem;margin-top:1rem">
+        <a class="btn-primary" href="https://wa.me/919876543210?text=Hi%20ShopNow!%20I%20want%20to%20shop" target="_blank" rel="noopener" style="display:inline-block;width:100%;text-align:center">💬 Order on WhatsApp</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="inner container">
+      <h1>Premium Products — Delivered Fast</h1>
+      <p>Discover 100+ quality products across 8 categories at unbeatable prices. Chat with us on WhatsApp to order instantly anywhere in India.</p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://wa.me/919876543210?text=Hi%20ShopNow!%20I%20want%20to%20shop" target="_blank" rel="noopener">💬 Start Shopping</a>
+        <a class="btn-outline" href="#products">Browse Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section id="products" aria-labelledby="products-title">
+    <div class="container">
+      <h2 id="products-title" class="section-title">Featured Products</h2>
+
+      <div class="grid products-grid">
+        <!-- Product Card 1 -->
+        <article class="card reveal">
+          <div class="media" aria-hidden="true">👕</div>
+          <div class="body">
+            <h3 style="margin:0;font-size:1.05rem">Premium T-Shirts</h3>
+            <div class="price">₹499</div>
+            <ul class="features">
+              <li>100% Cotton Fabric</li>
+              <li>All sizes available</li>
+              <li>Free size exchange</li>
+            </ul>
+            <a class="btn-primary full-width-cta" href="https://wa.me/919876543210?text=Hi!%20I%20want%20Premium%20T-Shirts%20(₹499)" target="_blank" rel="noopener">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Product Card 2 -->
+        <article class="card reveal">
+          <div class="media">👟</div>
+          <div class="body">
+            <h3 style="margin:0;font-size:1.05rem">Sports Shoes</h3>
+            <div class="price">₹1299</div>
+            <ul class="features">
+              <li>Comfort cushioning</li>
+              <li>Multiple colors</li>
+              <li>1 Year warranty</li>
+            </ul>
+            <a class="btn-primary full-width-cta" href="https://wa.me/919876543210?text=Hi!%20Sports%20Shoes%20details%20(₹1299)" target="_blank" rel="noopener">Enquire</a>
+          </div>
+        </article>
+
+        <!-- Product Card 3 -->
+        <article class="card reveal">
+          <div class="media">⌚</div>
+          <div class="body">
+            <h3 style="margin:0;font-size:1.05rem">Smart Watch</h3>
+            <div class="price">₹2999</div>
+            <ul class="features">
+              <li>Heart rate monitor</li>
+              <li>7 Day battery</li>
+              <li>Waterproof</li>
+            </ul>
+            <a class="btn-primary full-width-cta" href="https://wa.me/919876543210?text=Hi!%20Smart%20Watch%20(₹2999)" target="_blank" rel="noopener">Order Now</a>
+          </div>
+        </article>
+
+        <!-- Product Card 4 -->
+        <article class="card reveal">
+          <div class="media">👗</div>
+          <div class="body">
+            <h3 style="margin:0;font-size:1.05rem">Women's Kurtis</h3>
+            <div class="price">₹799</div>
+            <ul class="features">
+              <li>Premium cotton silk</li>
+              <li>Latest designs</li>
+              <li>Free shipping</li>
+            </ul>
+            <a class="btn-primary full-width-cta" href="https://wa.me/919876543210?text=Hi!%20Women%27s%20Kurtis%20(₹799)" target="_blank" rel="noopener">Buy Now</a>
+          </div>
+        </article>
+
+        <!-- Product Card 5 -->
+        <article class="card reveal">
+          <div class="media">📱</div>
+          <div class="body">
+            <h3 style="margin:0;font-size:1.05rem">Wireless Earbuds</h3>
+            <div class="price">₹1999</div>
+            <ul class="features">
+              <li>20H battery life</li>
+              <li>Noise cancellation</li>
+              <li>Touch controls</li>
+            </ul>
+            <a class="btn-primary full-width-cta" href="https://wa.me/919876543210?text=Hi!%20Wireless%20Earbuds%20(₹1999)" target="_blank" rel="noopener">View Details</a>
+          </div>
+        </article>
+
+        <!-- Product Card 6 -->
+        <article class="card reveal">
+          <div class="media">💼</div>
+          <div class="body">
+            <h3 style="margin:0;font-size:1.05rem">Leather Wallet</h3>
+            <div class="price">₹599</div>
+            <ul class="features">
+              <li>Genuine leather</li>
+              <li>6 Card slots</li>
+              <li>RFID protected</li>
+            </ul>
+            <a class="btn-primary full-width-cta" href="https://wa.me/919876543210?text=Hi!%20Leather%20Wallet%20(₹599)" target="_blank" rel="noopener">Buy Now</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories">
+    <div class="container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="grid products-grid reveal">
+        <a class="card" href="https://wa.me/919876543210?text=Hi!%20Show%20me%20Men%27s%20Fashion" target="_blank" rel="noopener">
+          <div class="media">👔</div>
+          <div class="body">
+            <h3 style="margin:0">Men's Fashion</h3>
+            <ul class="features">
+              <li>50+ Products</li>
+              <li>Shirts, T-Shirts</li>
+              <li>₹299 - ₹1999</li>
+            </ul>
+          </div>
+        </a>
+
+        <a class="card" href="https://wa.me/919876543210?text=Hi!%20Women%27s%20Fashion" target="_blank" rel="noopener">
+          <div class="media">👗</div>
+          <div class="body">
+            <h3 style="margin:0">Women's Fashion</h3>
+            <ul class="features">
+              <li>Kurtis, Dresses</li>
+              <li>30+ Styles</li>
+              <li>₹499 - ₹1499</li>
+            </ul>
+          </div>
+        </a>
+
+        <a class="card" href="https://wa.me/919876543210?text=Hi!%20Footwear" target="_blank" rel="noopener">
+          <div class="media">👞</div>
+          <div class="body">
+            <h3 style="margin:0">Footwear</h3>
+            <ul class="features">
+              <li>Casual & Sports</li>
+              <li>All Sizes</li>
+              <li>₹699 - ₹2499</li>
+            </ul>
+          </div>
+        </a>
+
+        <a class="card" href="https://wa.me/919876543210?text=Hi!%20Electronics" target="_blank" rel="noopener">
+          <div class="media">📱</div>
+          <div class="body">
+            <h3 style="margin:0">Electronics</h3>
+            <ul class="features">
+              <li>Earphones, Watches</li>
+              <li>Accessories</li>
+              <li>₹999 - ₹4999</li>
+            </ul>
+          </div>
+        </a>
+
+        <a class="card" href="https://wa.me/919876543210?text=Hi!%20Accessories" target="_blank" rel="noopener">
+          <div class="media">💼</div>
+          <div class="body">
+            <h3 style="margin:0">Accessories</h3>
+            <ul class="features">
+              <li>Wallets, Belts</li>
+              <li>25+ Items</li>
+              <li>₹299 - ₹999</li>
+            </ul>
+          </div>
+        </a>
+
+        <a class="card" href="https://wa.me/919876543210?text=Hi!%20Home%20Essentials" target="_blank" rel="noopener">
+          <div class="media">🏠</div>
+          <div class="body">
+            <h3 style="margin:0">Home Essentials</h3>
+            <ul class="features">
+              <li>Kitchen, Decor</li>
+              <li>Useful Items</li>
+              <li>₹199 - ₹1299</li>
+            </ul>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <h2 id="about-title" class="section-title">Why Choose ShopNow?</h2>
+      <div class="about-grid reveal">
+        <div class="left">
+          <h3 style="color:var(--brand-1);margin-top:0">Trusted by 10,000+ Happy Customers</h3>
+          <p style="color:var(--muted)">Your one-stop shop for premium quality products at unbeatable prices. We specialize in fast delivery and excellent customer service through WhatsApp.</p>
+          <p style="color:var(--muted)">From fashion to electronics, discover curated collections delivered to your doorstep anywhere in India.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;margin-top:1rem;">
+            <div class="feature-item">
+              <div style="font-size:1.6rem">🚚</div>
+              <div style="font-weight:700;margin-top:.45rem">Fast Delivery</div>
+              <div style="color:var(--muted)">2-4 days anywhere in India</div>
+            </div>
+            <div class="feature-item">
+              <div style="font-size:1.6rem">💰</div>
+              <div style="font-weight:700;margin-top:.45rem">Best Prices</div>
+              <div style="color:var(--muted)">Wholesale rates direct to you</div>
+            </div>
+            <div class="feature-item">
+              <div style="font-size:1.6rem">✅</div>
+              <div style="font-weight:700;margin-top:.45rem">Quality Guaranteed</div>
+              <div style="color:var(--muted)">100% Genuine products</div>
+            </div>
+            <div class="feature-item">
+              <div style="font-size:1.6rem">📞</div>
+              <div style="font-weight:700;margin-top:.45rem">24/7 WhatsApp Support</div>
+              <div style="color:var(--muted)">Instant responses</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right" style="display:flex;align-items:center;justify-content:center;">
+          <div style="width:100%;max-width:360px;background:linear-gradient(180deg,#fff,var(--bg));padding:1.25rem;border-radius:12px;box-shadow:var(--card-shadow);text-align:center">
+            <div style="font-size:2.2rem">🛍️</div>
+            <h4 style="margin:.5rem 0 0">Start shopping now</h4>
+            <p style="color:var(--muted);font-size:.95rem;margin:.5rem 0 1rem">Fast orders via WhatsApp. Tap the button to message us directly.</p>
+            <a class="btn-primary" href="https://wa.me/919876543210?text=Hi%20ShopNow!%20I%20want%20to%20shop" target="_blank" rel="noopener" style="display:inline-block;width:100%">Order on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact" role="region" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="section-title" style="color:white">Get in Touch</h2>
+      <div class="contact-grid contact-grid" style="margin-top:1rem">
+        <div style="text-align:center">
+          <h4 style="margin:.3rem 0;color:rgba(255,255,255,0.95)">📱 WhatsApp</h4>
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener" style="color:#dbeafe;display:block;font-weight:700">+91 98765 43210</a>
+          <p style="color:rgba(255,255,255,0.85);margin:0">Instant replies 24/7</p>
+        </div>
+        <div style="text-align:center">
+          <h4 style="margin:.3rem 0;color:rgba(255,255,255,0.95)">📞 Phone</h4>
+          <a href="tel:+919876543210" style="color:#dbeafe;font-weight:700;display:block">+91 98765 43210</a>
+          <p style="color:rgba(255,255,255,0.85);margin:0">Mon-Sat 10AM-8PM</p>
+        </div>
+        <div style="text-align:center">
+          <h4 style="margin:.3rem 0;color:rgba(255,255,255,0.95)">✉️ Email</h4>
+          <a href="mailto:support@shopnow.com" style="color:#dbeafe;font-weight:700;display:block">support@shopnow.com</a>
+          <p style="color:rgba(255,255,255,0.85);margin:0">Response within 12 hours</p>
+        </div>
+        <div style="text-align:center">
+          <h4 style="margin:.3rem 0;color:rgba(255,255,255,0.95)">📍 Delivery</h4>
+          <p style="color:rgba(255,255,255,0.85);margin:0">Pan India Delivery • COD Available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating WhatsApp -->
+  <a class="whatsapp-btn" href="https://wa.me/919876543210?text=Hi%20ShopNow!%20I%20want%20to%20shop" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <span style="font-size:1.6rem">💬</span>
+  </a>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p style="margin:0;padding-bottom:.5rem">&copy; 2025 ShopNow. All Rights Reserved | Fast Delivery | Secure WhatsApp Shopping | Pan India</p>
+      <div style="margin-top:.6rem;display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap">
+        <a href="https://wa.me/919876543210" target="_blank" rel="noopener">📱 WhatsApp</a>
+        <a href="tel:+919876543210">📞 Call</a>
+        <a href="mailto:support@shopnow.com">✉️ Email</a>
+        <a href="#home">🏠 Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Mobile drawer open/close */
+    const hamburger = document.getElementById('hamburger');
+    const drawer = document.getElementById('mobileDrawer');
+    const drawerClose = document.getElementById('drawerClose');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
+
+    function openDrawer(){
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden'; // lock scroll
+    }
+    function closeDrawer(){
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', openDrawer);
+    drawerClose.addEventListener('click', closeDrawer);
+    drawerLinks.forEach(l => l.addEventListener('click', closeDrawer));
+    // keyboard accessibility
+    hamburger.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') openDrawer(); });
+    drawerClose.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') closeDrawer(); });
+
+    /* Smooth scrolling for internal links */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+      anchor.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href.startsWith('#')){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    /* Simple reveal on scroll for .reveal elements */
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          entry.target.classList.remove('reveal'); // avoid re-run
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* Basic analytics hook for WhatsApp clicks (console only - replace with GA/pixel) */
+    document.querySelectorAll('a[href*="wa.me"]').forEach(link=>{
+      link.addEventListener('click', function(){
+        console.log('WhatsApp clicked:', this.href);
+        // Example: (insert analytics code here)
+      });
+    });
+  </script>
+</body>
+</html>
